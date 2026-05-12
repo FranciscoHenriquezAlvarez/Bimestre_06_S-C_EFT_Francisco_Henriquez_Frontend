@@ -1,0 +1,25 @@
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: frontend-app
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT_HOST}:8082"
+    environment:
+      APP_NAME: ${APP_NAME}
+      SERVER_PORT: ${SERVER_PORT}
+
+      BACKEND_URL: ${BACKEND_URL}
+
+      JWT_COOKIE_NAME: ${JWT_COOKIE_NAME}
+      JWT_COOKIE_SECURE: ${JWT_COOKIE_SECURE}
+      JWT_COOKIE_MAX_AGE_SECONDS: ${JWT_COOKIE_MAX_AGE_SECONDS}
+      JWT_COOKIE_SAME_SITE: ${JWT_COOKIE_SAME_SITE}
+
+      JWT_SECRET: ${JWT_SECRET}
+
+      LOG_LEVEL_FRONTEND: ${LOG_LEVEL_FRONTEND}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
